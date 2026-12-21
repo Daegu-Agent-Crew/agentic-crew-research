@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "crew_research",
+      "front_man": "crew_research_lead",
+      "aliases": [
+        "crew_research",
+        "crew_research_lead"
+      ],
+      "url": "crew_research"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

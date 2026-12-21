@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "crew_research",
+  "front_man": "crew_research_lead",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

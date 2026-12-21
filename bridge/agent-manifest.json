@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "crew_research"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

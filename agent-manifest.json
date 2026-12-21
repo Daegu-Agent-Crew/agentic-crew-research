@@ -1,0 +1,84 @@
+{
+  "brand": "Open Agentic Crew Research Hub Assistant",
+  "networks": [
+    {
+      "name": "crew_research",
+      "front_man": "crew_research_lead",
+      "hocon": "./crew_research.network.json",
+      "description": "Search and filter AI and agent topics, keep research notes and stages, finalize research briefs, and ask the Open Agentic Columnist Desk for a rubric check.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which tracked topics are about evaluation, and what signal do they carry?",
+        "Move the topic t-permission-prompt to Watching.",
+        "Save a research note on t-token-bill: ask finance for the quarterly token spend before citing the forum thread.",
+        "Finalize a research brief for t-agent-deploy titled 'The review gate decides which agents ship'.",
+        "Ask the Open Agentic Columnist Desk to check the topic 'Eval farms are the new content farms' against its column rubric.",
+        "Can you email the finalized brief to the whole crew list?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://sfex11.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "crew_research",
+    "front_man": "crew_research_lead",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1e40af"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "crew_research",
+        "front_man": "crew_research_lead",
+        "aliases": [
+          "crew_research",
+          "crew_research_lead"
+        ],
+        "url": "crew_research"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_hub_state",
+      "search_topics",
+      "set_topic_stage",
+      "add_research_note",
+      "remove_research_note",
+      "finalize_research_brief"
+    ]
+  }
+}

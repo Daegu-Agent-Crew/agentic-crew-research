@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Open Agentic Crew Research Hub: explore and filter AI and agent news and community topics, keep research notes, finalize research briefs, and ask the Open Agentic Columnist Desk to check a topic.">
+    <title>Open Agentic Crew Research Hub</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">Open Agentic <span>Crew Research Hub</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#topics">Topics</a>
+        <a href="#notes">Notes</a>
+        <a href="#briefs">Briefs</a>
+        <a href="#column-desk">Column Desk</a>
+        <a href="#assistant">Ask the hub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="welcome">
+        <p class="eyebrow">crew_research network · led by crew_research_lead</p>
+        <h1 id="welcome">Track what matters in AI and agent work, and keep the thinking in one place.</h1>
+        <p id="about">The Open Agentic Crew Research Hub collects AI and agent news, papers, repos and community threads, lets you filter them by category, kind, tag, signal and age,
+          and keeps a research note and curation stage for each topic. When a topic is ready, finalize a research brief — or ask the Open Agentic Columnist Desk to test it against its column rubric.</p>
+        <p id="demo-note" class="note">Demo hub: topics are sample records, and the research notes, stages and briefs you change are kept in this page until you refresh it. Nothing is sent anywhere until you allow it.</p>
+        <div class="hero-actions">
+          <a class="button-link" href="#topics">Explore the topics</a>
+          <a class="button-link secondary" href="#assistant">Ask the hub assistant</a>
+        </div>
+        <dl class="stats" aria-label="Hub at a glance">
+          <div><dt>Tracked topics</dt><dd id="stat-topics">9</dd></div>
+          <div><dt>Categories</dt><dd>5</dd></div>
+          <div><dt>Filters</dt><dd>Query, category, kind, tag, signal</dd></div>
+          <div><dt>Partner desk</dt><dd>Open Agentic Columnist Desk</dd></div>
+        </dl>
+      </section>
+
+      <section id="topics" class="panel-section" aria-labelledby="topics-heading">
+        <div class="section-head">
+          <h2 id="topics-heading">Explore topics</h2>
+          <p class="note">Filter the tracked topics. The list updates in place, and the assistant's searches read the same data without changing what you see.</p>
+        </div>
+        <form id="filter-form" class="filter-form" novalidate>
+          <div class="field wide">
+            <label for="filter-query">Search words</label>
+            <input id="filter-query" type="search" maxlength="80" placeholder="rubric, memory, injection...">
+          </div>
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category"></select>
+          </div>
+          <div class="field">
+            <label for="filter-kind">Kind</label>
+            <select id="filter-kind"></select>
+          </div>
+          <div class="field">
+            <label for="filter-tag">Tag</label>
+            <select id="filter-tag"></select>
+          </div>
+          <div class="field">
+            <label for="filter-minSignal">Signal</label>
+            <select id="filter-minSignal"></select>
+          </div>
+          <div class="filter-actions">
+            <button type="submit">Apply filters</button>
+            <button id="filter-reset" type="button" class="ghost">Clear filters</button>
+          </div>
+          <p id="filter-error" class="field-error" role="alert" hidden></p>
+        </form>
+        <p id="result-count" class="count-line" aria-live="polite">9 topics</p>
+        <div id="topic-list" class="topic-list"></div>
+        <p id="stage-error" class="field-error" role="alert" hidden></p>
+      </section>
+
+      <div class="two-col">
+        <section id="notes" class="panel-section" aria-labelledby="notes-heading">
+          <div class="section-head">
+            <h2 id="notes-heading">Research notes</h2>
+            <p id="hub-note" class="note">Every note belongs to one topic. A finalized brief locks its topic's notes: they become read-only and can no longer be removed. A note holds up to 600 characters.</p>
+          </div>
+          <form id="note-form" class="stack-form" novalidate>
+            <label for="note-topicId">Topic</label>
+            <select id="note-topicId"></select>
+            <label for="note-text">Note (up to 600 characters)</label>
+            <textarea id="note-text" rows="3" maxlength="700" placeholder="What should the crew check or remember about this topic?"></textarea>
+            <button type="submit">Add research note</button>
+            <p id="note-error" class="field-error" role="alert" hidden></p>
+          </form>
+          <div id="note-list" class="note-list" aria-live="polite"></div>
+        </section>
+
+        <section id="briefs" class="panel-section" aria-labelledby="briefs-heading">
+          <div class="section-head">
+            <h2 id="briefs-heading">Research briefs</h2>
+            <p class="note">A brief is finalized from a topic's research notes under one title (10 to 120 characters). Finalizing it moves the topic to Handoff and cannot be undone on this page, so the hub asks you to confirm first.</p>
+          </div>
+          <div id="latest-brief" class="latest-brief" aria-live="polite"></div>
+          <form id="brief-form" class="stack-form" novalidate>
+            <label for="brief-topicId">Topic (with at least one note)</label>
+            <select id="brief-topicId"></select>
+            <label for="brief-title">Brief title (10 to 120 characters)</label>
+            <input id="brief-title" maxlength="200" placeholder="The headline the brief will carry.">
+            <button type="submit">Finalize brief</button>
+            <p id="brief-error" class="field-error" role="alert" hidden></p>
+          </form>
+          <div id="brief-list" class="brief-list" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section id="column-desk" class="panel-section partner" aria-labelledby="column-desk-heading">
+        <div class="section-head">
+          <h2 id="column-desk-heading">Column Desk check</h2>
+          <p id="column-desk-note">When a topic looks like a column, our assistant can ask the
+            <a id="column-desk-link" href="https://sfex11.github.io/agentic-column-desk/">Open Agentic Columnist Desk</a>
+            to check it against its column constitution rubric or list its curated picks. That partner runs in your browser on your own key, only after you allow it on a consent card that shows the request first.</p>
+        </div>
+        <ul class="partner-points">
+          <li><strong>What it can answer:</strong> the rubric's pillars, checks and points, the desk's curated picks, and how a topic scores against the rubric.</li>
+          <li><strong>What the request holds:</strong> a short check such as “Check the topic ‘Eval farms are the new content farms’ against the rubric” — never names, emails or phone numbers.</li>
+          <li><strong>What it never gets:</strong> your research notes, stages or briefs stay in this hub's page.</li>
+        </ul>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Open Agentic Crew Research Hub</h2>
+        <p>The assistant can filter the tracked topics, change a topic's stage, save or remove research notes, finalize a research brief after you confirm it, and ask the Open Agentic Columnist Desk for a rubric check with your permission.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer>
+      <p id="contact">Open Agentic Crew Research Hub · crew_research network · Daegu Agent Crew · <a href="mailto:research@daegu-agent-crew.example">research@daegu-agent-crew.example</a></p>
+      <p class="note">An open agentic website: this folder holds its manifest, network file and browser runtime.</p>
+    </footer>
+  </body>
+</html>

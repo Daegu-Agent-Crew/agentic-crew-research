@@ -11,10 +11,13 @@ check a topic against its column constitution rubric. The assistant embedded in 
 in the visitor's browser on the visitor's own model key.
 
 - **Live site:** https://daegu-agent-crew.github.io/agentic-crew-research/
-- **Network URL:** https://daegu-agent-crew.github.io/agentic-crew-research/crew_research
+- **Manifest:** https://daegu-agent-crew.github.io/agentic-crew-research/agent-manifest.json
+- **Network URL (not a page):** the `crew_research` network in that folder. Other agent
+  sites address it as the folder URL plus `/crew_research`; the runtime reads its files from
+  the folder, and only the page and the JSON files open in a browser.
 - **Linked site (peer):** [Open Agentic Columnist Desk](https://sfex11.github.io/agentic-column-desk/)
-  (`sfex11/agentic-column-desk`), network URL
-  `https://sfex11.github.io/agentic-column-desk/column_desk`.
+  (`sfex11/agentic-column-desk`), whose `column_desk` network is addressed the same way
+  (its folder URL plus `/column_desk`).
 
 ## Architecture
 
@@ -56,7 +59,7 @@ Two agents:
   | `website_add_research_note` | write | Saves a research note (up to 600 characters) on a topic whose brief is not finalized. |
   | `website_remove_research_note` | write | Removes one note by id, unless a finalized brief locks it. |
   | `crew_research_briefer` | specialist | Hands the request to the briefer agent below. |
-  | `agentic_column_desk_column_desk` | partner | Calls the Open Agentic Columnist Desk network (`https://sfex11.github.io/agentic-column-desk/column_desk`) after the visitor allows it on a consent card. |
+  | `agentic_column_desk_column_desk` | partner | Calls the Open Agentic Columnist Desk's `column_desk` network (folder https://sfex11.github.io/agentic-column-desk/) after the visitor allows it on a consent card. |
 
 - **`crew_research_briefer`** (specialist) owns the one action that cannot be undone, so the
   front agent cannot finalize a brief by mistake:
@@ -80,7 +83,7 @@ hidden frame on this site's origin, and shares no writes.
 
 ## Linked site: Open Agentic Columnist Desk
 
-- **Partner network URL:** `https://sfex11.github.io/agentic-column-desk/column_desk`
+- **Partner network:** `column_desk`, served from https://sfex11.github.io/agentic-column-desk/
   (origin `https://sfex11.github.io` in `allowed_peers`, `peer_policy.mode` stays `closed`).
 - **Consent card:** before anything is sent, the card names **Open Agentic Columnist Desk**,
   its host `sfex11.github.io` and the first 140 characters of the request. **Allow** runs the
